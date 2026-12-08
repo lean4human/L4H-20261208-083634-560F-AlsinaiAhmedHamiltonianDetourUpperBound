@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083634-560F-AlsinaiAhmedHamiltonianDetourUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that every Hamiltonian graph \\(G\\) of order \\(n\\ge 5\\) satisfies \\(\\mathrm{DD}_{D}(G)\\le \\max\\{2,\\lfloor n/3\\rfloor\\}\\).",
+          "title": "The Upper Detour Different-Distance Bound for Hamiltonian Graphs (Alsinai–Ahmed, Conjecture 4.1)",
+          "value": "The conjecture improves the Hamiltonian bound \\(\\mathrm{DD}_{D}(G)\\le \\lfloor n/2\\rfloor\\) from Theorem 3.10. For every integer \\(k\\ge 2\\), Theorems 2.1(ii) and 1.5 give \\(\\mathrm{DD}_{D}(C_{3k})=k\\), attaining the proposed bound at order \\(n=3k\\)."
+        },
+        "zh": {
+          "statement": "证明每个阶数 \\(n\\ge 5\\) 的哈密顿图 \\(G\\) 都满足 \\(\\mathrm{DD}_{D}(G)\\le \\max\\{2,\\lfloor n/3\\rfloor\\}\\)。",
+          "title": "哈密顿图的绕行异距上数界（Alsinai–Ahmed 猜想 4.1）",
+          "value": "猜想把定理 3.10 给出的哈密顿图上界 \\(\\mathrm{DD}_{D}(G)\\le \\lfloor n/2\\rfloor\\) 加强到约为图阶的三分之一。对每个整数 \\(k\\ge 2\\)，由定理 2.1(ii) 和 1.5 得 \\(\\mathrm{DD}_{D}(C_{3k})=k\\)，因此在阶数 \\(n=3k\\) 时取到猜想的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ammar Alsinai",
+          "Hanan Ahmed"
+        ],
+        "locator": "§4, Conjecture 4.1, p. 13. Introduction and Definition 1.1, pp. 1–2. Theorems 1.5 (p. 2), 2.1(ii) (p. 3), and 3.10 (p. 12).",
+        "path": "README.md",
+        "prior_credit": "Ammar Alsinai and Hanan Ahmed posed the Hamiltonian upper bound in Conjecture 4.1, proved the floor(n/2) bound in Theorem 3.10, and identified C_{3k} as the sharpness family. The cycle calculation combines their Theorem 2.1(ii) with the geodesic cycle formula of J.T. Hedetniemi, S.T. Hedetniemi, R.C. Laskar and H.M. Mulder, quoted in their Theorem 1.5.",
+        "revision": "8ca022bad46f183ad8e67895650207a9c81405d5",
+        "sha256": "a821637c912f9b15d2824679d6869471d41c983647231deb3141f9447e84fa62"
+      },
+      "state": "preparing",
+      "target_digest": "3e443fd51d132bb56d8f29a26c563d82b866c51f1540771a836b55ebaea16274"
+    }
+  }
 }

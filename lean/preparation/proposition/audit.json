@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold includes order five. Mathlib's convention for singleton graphs is excluded by the threshold.",
+      "clause": "graph-order",
+      "conclusion": "The upper bound applies to the entire Hamiltonian class at these orders.",
+      "definitions": "Fintype gives the graph order and G.IsHamiltonian gives existence of a spanning cycle at the relevant orders.",
+      "dependencies": "Mathlib SimpleGraph and its Hamiltonian-cycle predicates.",
+      "hypotheses": "The graph is Hamiltonian and its order is at least five. Hamiltonicity implies connectedness.",
+      "nonvacuity": "The five-cycle is an instance at the threshold.",
+      "quantifiers": "Every finite vertex type and every simple graph on it are quantified.",
+      "scope_and_credit": "The Introduction supplies the ambient finite simple connected graphs and Conjecture 4.1 specifies the order and Hamiltonicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints give zero, as specified in the Introduction.",
+      "clause": "detour-distance",
+      "conclusion": "The supremum of the nonempty bounded set of natural lengths is attained.",
+      "definitions": "The set of lengths is obtained from walks satisfying IsPath, using Walk.length as the edge count.",
+      "dependencies": "Mathlib Walk.IsPath, Walk.length, and the conditional supremum on natural numbers.",
+      "hypotheses": "For unequal vertices, connectedness gives a simple path and finiteness bounds every simple path length by n − 1.",
+      "nonvacuity": "On a Hamiltonian graph the spanning cycle supplies a simple path between any pair of distinct vertices.",
+      "quantifiers": "The distance definition applies to any two vertices of the ambient graph.",
+      "scope_and_credit": "This is the detour metric used by the authors in Definition 1.1. The geodesic comparison provides context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons satisfy the separation condition. The empty set and full vertex set are excluded.",
+      "clause": "ddd-set",
+      "conclusion": "Every tested pair has different detour distances from w.",
+      "definitions": "Finset represents a subset of the finite vertex type. S ≠ Finset.univ makes it proper.",
+      "dependencies": "AlsinaiAhmed41.detourDistance and Mathlib finite sets.",
+      "hypotheses": "The set is nonempty and proper, w is outside, and u and v are distinct members.",
+      "nonvacuity": "The assumed order makes a singleton proper and gives every admissible set an outside vertex.",
+      "quantifiers": "Every outside vertex tests all pairs of distinct inside vertices.",
+      "scope_and_credit": "The frozen predicate matches Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A proper DDD set is tested against all larger DDD sets, including supersets obtained by adding several vertices.",
+      "clause": "maximal-orders",
+      "conclusion": "The upper number is the attained greatest cardinality of such a maximal set.",
+      "definitions": "Maximal uses the Finset inclusion order. The natural supremum of the resulting cardinalities computes the upper number.",
+      "dependencies": "AlsinaiAhmed41.IsDDD, Mathlib Maximal, Finset.card and Nat.sSup_mem.",
+      "hypotheses": "There is a DDD singleton, and the family of finite vertex sets is finite.",
+      "nonvacuity": "A finite nonempty family of DDD sets has an inclusion-maximal member and its possible cardinalities are bounded by n.",
+      "quantifiers": "The maximum ranges over all inclusion-maximal DDD sets of the graph.",
+      "scope_and_credit": "Definition 1.1 and the discussion on pp. 1–2 specify inclusion maximality. The lower number belongs to the context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-hand side is two at order five, where the authors' Theorem 3.10 suffices. For C_{3k}, k ≥ 2, the right-hand side is k.",
+      "clause": "conjectured-bound",
+      "conclusion": "The inequality is in the upper-bound direction with the stated maximum on the right.",
+      "definitions": "The left side uses the attained upper DDD number. Natural-number division computes floor(n/3).",
+      "dependencies": "The frozen proposition imports Mathlib. Theorems 3.10, 2.1(ii) and 1.5 supply the written background.",
+      "hypotheses": "G.IsHamiltonian and 5 ≤ Fintype.card V are the explicit premises.",
+      "nonvacuity": "The cycle family C_{3k}, k ≥ 2, has upper number k by Theorems 2.1(ii) and 1.5.",
+      "quantifiers": "The inequality is universal over the finite simple Hamiltonian graphs of order at least five.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed proposed the universal upper bound and identified the sharpness family. The cycle identity also uses the formula credited to J.T. Hedetniemi, S.T. Hedetniemi, R.C. Laskar and H.M. Mulder.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70aca9fcf788a415b3cfd4f40a0cbb948cd9c266307783a0fc542ab7db536b60",
+  "repository": "lean4human/L4H-20261208-083634-560F-AlsinaiAhmedHamiltonianDetourUpperBound",
+  "reviewer_operation": "site-review-FTEF3oK8XbS51a_33eLdxukZL5XdEi2ivIoU8GQb41A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed v1 paper and compared its Introduction, Definition 1.1, the inclusion-maximality discussion and Conjecture 4.1 to the frozen manuscript, both publication languages and the frozen Target.lean. The formalization retains the finite simple graph domain, spanning-cycle hypothesis, order threshold, longest simple path edge length, outside-vertex separation, inclusion maximality and exact upper-bound direction. The two attained supremum checks and the spanning-cycle check compiled independently against the frozen target. The authors' Theorems 3.10, 2.1(ii) and 1.5 account for the weaker bound and the equality background, with the original authors and the earlier geodesic cycle formula credited. The checked same-paper records address different questions. The fixed TrureTuring snapshot contains related graph-family results and supplies no complete proof or disproof of the universal conjecture.",
+  "source_digest": "a821637c912f9b15d2824679d6869471d41c983647231deb3141f9447e84fa62",
+  "target_id": "proposition"
+}

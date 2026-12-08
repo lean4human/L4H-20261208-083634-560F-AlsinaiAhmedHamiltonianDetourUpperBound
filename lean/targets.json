@@ -24,6 +24,30 @@
           "value": "猜想把定理 3.10 给出的哈密顿图上界 \\(\\mathrm{DD}_{D}(G)\\le \\lfloor n/2\\rfloor\\) 加强到约为图阶的三分之一。对每个整数 \\(k\\ge 2\\)，由定理 2.1(ii) 和 1.5 得 \\(\\mathrm{DD}_{D}(C_{3k})=k\\)，因此在阶数 \\(n=3k\\) 时取到猜想的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 5, the proposed bound equals the established floor(n/2) bound of two. The cycle C_3 is outside the stated order range, so k ≥ 2 is the stated equality range for C_{3k}.",
+        "correspondence": {
+          "conclusion": "The cardinality of the largest inclusion-maximal DDD set is bounded by max{2, floor(n/3)}.",
+          "correspondence": "Mathlib Hamiltonicity at these orders is existence of a spanning cycle. The path-length and maximal-cardinality suprema are taken over nonempty bounded subsets of the naturals. Finset inclusion encodes the original order on subsets, and Nat division encodes the floor.",
+          "definitions": "The Introduction uses longest simple paths measured in edges, with zero on the diagonal. Definition 1.1 and the discussion on pp. 1–2 require nonempty proper vertex sets distinguished by every outside vertex, with maximality under inclusion and the greatest maximal cardinality for the upper number.",
+          "hypotheses": "The frozen target quantifies a finite vertex type and an arbitrary SimpleGraph and assumes Hamiltonicity and a vertex cardinality of at least five. The spanning cycle implies connectedness.",
+          "reviewer": "site-review-FTEF3oK8XbS51a_33eLdxukZL5XdEi2ivIoU8GQb41A",
+          "scope": "The target covers the open universal bound of Conjecture 4.1. The submitted bilingual background gives the paper's already established equality family C_{3k} for k ≥ 2. Problems 4.2–4.4 ask separate questions about induced subgraphs, particular graph families and classifications.",
+          "source_statement": "Conjecture 4.1 on p. 13 of arXiv:2611.26653v1 proposes that every Hamiltonian graph of order n ≥ 5 has upper detour different-distance number at most max{2, floor(n/3)}. It also notes that C_{3k} attains equality in the stated range."
+        },
+        "dependencies": "The frozen target imports Mathlib. I compiled it with the repository's Lean 4.35.0 and matching Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Separate Lean checks establish the relevant spanning-cycle and greatest-element interpretations.",
+        "domains": "Finite simple graphs with an arbitrary finite vertex type and order at least five. All candidate DDD sets are nonempty proper subsets of the vertex set.",
+        "evidence": {
+          "audit_sha256": "dd02e1d65c394a7f97946e3503b34c4f1b0147c4575ef6914fedd714018c797d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70aca9fcf788a415b3cfd4f40a0cbb948cd9c266307783a0fc542ab7db536b60"
+        },
+        "nonvacuity": "The five-cycle meets the premises. A singleton supplies a DDD set, and maximal sets exist in the finite family. A spanning cycle supplies paths between each two vertices.",
+        "preparer": "site-publication-8ca022bad46f183ad8e67895650207a9c81405d5",
+        "reviewer": "site-review-FTEF3oK8XbS51a_33eLdxukZL5XdEi2ivIoU8GQb41A",
+        "source_sha256": "a821637c912f9b15d2824679d6869471d41c983647231deb3141f9447e84fa62",
+        "target_digest": "3e443fd51d132bb56d8f29a26c563d82b866c51f1540771a836b55ebaea16274"
+      },
       "source": {
         "authors": [
           "Ammar Alsinai",
@@ -35,7 +59,7 @@
         "revision": "8ca022bad46f183ad8e67895650207a9c81405d5",
         "sha256": "a821637c912f9b15d2824679d6869471d41c983647231deb3141f9447e84fa62"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e443fd51d132bb56d8f29a26c563d82b866c51f1540771a836b55ebaea16274"
     }
   }
